@@ -6,15 +6,17 @@ from tensorflow import keras
 from tensorflow.keras import layers
 
 
-# linear scaling of pixel values: min - max (in whole set) -> 0 - 1
-def renormalize(array):
-    return (array - array.min()) / (array.max() - array.min())
+# linear scaling of pixel values using training-set min/max -> 0 - 1
+def renormalize(array, minimum, maximum):
+    return (array - minimum) / (maximum - minimum)
 
 training_images = np.load("sdss_training_images.npy") # (100, 5, 48, 48)
 training_labels = np.load("sdss_training_labels.npy") # 1 - s, -1 - g (23-77)
 
 x_g = training_images[:, 1:2, :, :] # g band
-x_g = renormalize(x_g)
+x_g_min = x_g.min()
+x_g_max = x_g.max()
+x_g = renormalize(x_g, x_g_min, x_g_max)
 x_g = np.transpose(x_g, (0, 2, 3, 1))
 print(x_g.shape) # (100, 48, 48, 1)
 training_labels = (training_labels == 1).astype(np.float32)
@@ -118,7 +120,7 @@ test_images = np.load("sdss_test_images.npy")[1:2]
 test_labels = np.load("sdss_test_labels.npy")[1:2]
 
 x_g = test_images[:, 1:2, :, :] # g band
-x_g = renormalize(x_g)
+x_g = renormalize(x_g, x_g_min, x_g_max)
 x_g = np.transpose(x_g, (0, 2, 3, 1))
 print(x_g.shape) # (100, 48, 48, 1)
 

@@ -1,27 +1,31 @@
 # I want a CNN that is small and interpretable
 # Frist idea: https://medium.com/@myringoleMLGOD/simple-convolutional-neural-network-cnn-for-dummies-in-pytorch-a-step-by-step-guide-6f4109f6df80
 
-import keras
 import tensorflow as tf
+
+from tensorflow import keras
 
 from tensorflow.keras import layers
 import numpy as np
 
 
-# linear scaling of pixel values: min - max (in the whole set) -> 0 - 1
-def renormalize(array):
-    return (array - array.min()) / (array.max() - array.min())
+# linear scaling of pixel values using training-set min/max -> 0 - 1
+def renormalize(array, minimum, maximum):
+    return (array - minimum) / (maximum - minimum)
 
 # "sdss_training_images.npy"
 # "sdss_test_images.npy"
-def prepare_g_band_images(filename):
+def prepare_g_band_images(filename, minimum=None, maximum=None):
     # load images
     # discard all bands but g
     # linear scaling
     # (N, C, D, D) -> (N, D, D, C)
     images = np.load(filename) # (100, 5, 48, 48)
     x_g = images[:, 1:2, :, :]
-    x_g = renormalize(x_g)
+    if minimum is None or maximum is None:
+        minimum = x_g.min()
+        maximum = x_g.max()
+    x_g = renormalize(x_g, minimum, maximum)
     return tf.transpose(x_g, perm=[0, 2, 3, 1])
 
 # "sdss_training_labels.npy"
@@ -78,7 +82,10 @@ model.fit(
 )
 
 # ------ test
-test_images = prepare_g_band_images("sdss_test_images.npy")
+train_images = np.load("sdss_training_images.npy")[:, 1:2, :, :]
+train_min = train_images.min()
+train_max = train_images.max()
+test_images = prepare_g_band_images("sdss_test_images.npy", train_min, train_max)
 test_labels = prepare_labels("sdss_test_labels.npy")
 loss, accuracy = model.evaluate(test_images, test_labels)
 print("Loss:", loss)
