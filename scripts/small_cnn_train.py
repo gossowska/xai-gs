@@ -15,7 +15,9 @@ from small_cnn_shared import (
 
 
 MODEL_NAME = "small_cnn"
-RUNS_DIR = Path("runs") / MODEL_NAME
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+RUNS_DIR = ROOT_DIR / "runs" / MODEL_NAME
 RUN_ID = f"{datetime.now().strftime('%Y%m%dT%H%M%S_%f')}_{MODEL_NAME}"
 RUN_DIR = RUNS_DIR / RUN_ID
 
@@ -25,8 +27,8 @@ BATCH_SIZE = 4
 EPOCHS = 25
 
 
-training_images = np.load("sdss_training_images.npy")
-training_labels = load_labels("sdss_training_labels.npy")
+training_images = np.load(DATA_DIR / "sdss_training_images.npy")
+training_labels = load_labels(DATA_DIR / "sdss_training_labels.npy")
 
 RUN_DIR.mkdir(parents=True, exist_ok=False)
 STATS_PATH = RUN_DIR / "normalization_stats.npz"
@@ -46,7 +48,7 @@ g_band_training = training_images[training_indices, 1:2, :, :]
 train_min, train_max = get_normalization_stats(g_band_training)
 save_normalization_stats(STATS_PATH, train_min, train_max)
 
-x_all = load_g_band_images("sdss_training_images.npy", train_min, train_max)
+x_all = load_g_band_images(DATA_DIR / "sdss_training_images.npy", train_min, train_max)
 x_train = x_all[training_indices]
 x_validation = x_all[validation_indices]
 y_train = training_labels[training_indices]

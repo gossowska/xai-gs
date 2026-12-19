@@ -13,7 +13,9 @@ from small_cnn_shared import (
 
 
 MODEL_NAME = "small_cnn"
-RUNS_DIR = Path("runs") / MODEL_NAME
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+RUNS_DIR = ROOT_DIR / "runs" / MODEL_NAME
 
 
 def latest_run_dir():
@@ -29,8 +31,8 @@ STATS_PATH = RUN_DIR / "normalization_stats.npz"
 
 
 train_min, train_max = load_normalization_stats(STATS_PATH)
-test_images = load_g_band_images("sdss_test_images.npy", train_min, train_max)
-test_labels = load_labels("sdss_test_labels.npy")
+test_images = load_g_band_images(DATA_DIR / "sdss_test_images.npy", train_min, train_max)
+test_labels = load_labels(DATA_DIR / "sdss_test_labels.npy")
 test_dataset = tf.data.Dataset.from_tensor_slices((test_images, test_labels)).batch(32)
 
 model = keras.models.load_model(MODEL_PATH)

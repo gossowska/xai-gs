@@ -1,12 +1,16 @@
 # I want a CNN that is small and interpretable
 # Frist idea: https://medium.com/@myringoleMLGOD/simple-convolutional-neural-network-cnn-for-dummies-in-pytorch-a-step-by-step-guide-6f4109f6df80
 
+from pathlib import Path
+
 import tensorflow as tf
 
 from tensorflow import keras
 
 from tensorflow.keras import layers
 import numpy as np
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
 # linear scaling of pixel values using training-set min/max -> 0 - 1
@@ -20,7 +24,7 @@ def prepare_g_band_images(filename, minimum=None, maximum=None):
     # discard all bands but g
     # linear scaling
     # (N, C, D, D) -> (N, D, D, C)
-    images = np.load(filename) # (100, 5, 48, 48)
+    images = np.load(DATA_DIR / filename) # (100, 5, 48, 48)
     x_g = images[:, 1:2, :, :]
     if minimum is None or maximum is None:
         minimum = x_g.min()
@@ -82,7 +86,7 @@ model.fit(
 )
 
 # ------ test
-train_images = np.load("sdss_training_images.npy")[:, 1:2, :, :]
+train_images = np.load(DATA_DIR / "sdss_training_images.npy")[:, 1:2, :, :]
 train_min = train_images.min()
 train_max = train_images.max()
 test_images = prepare_g_band_images("sdss_test_images.npy", train_min, train_max)

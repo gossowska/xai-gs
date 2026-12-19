@@ -1,3 +1,5 @@
+from pathlib import Path
+
 # I want a CNN that is small and interpretable
 # Frist idea: https://medium.com/@myringoleMLGOD/simple-convolutional-neural-network-cnn-for-dummies-in-pytorch-a-step-by-step-guide-6f4109f6df80
 import numpy as np
@@ -5,13 +7,14 @@ import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 # linear scaling of pixel values using training-set min/max -> 0 - 1
 def renormalize(array, minimum, maximum):
     return (array - minimum) / (maximum - minimum)
 
-training_images = np.load("sdss_training_images.npy") # (100, 5, 48, 48)
-training_labels = np.load("sdss_training_labels.npy") # 1 - s, -1 - g (23-77)
+training_images = np.load(DATA_DIR / "sdss_training_images.npy") # (100, 5, 48, 48)
+training_labels = np.load(DATA_DIR / "sdss_training_labels.npy") # 1 - s, -1 - g (23-77)
 
 x_g = training_images[:, 1:2, :, :] # g band
 x_g_min = x_g.min()
@@ -116,8 +119,8 @@ model.fit(
     validation_data=x_dataset_validation,
 )
 
-test_images = np.load("sdss_test_images.npy")[1:2]
-test_labels = np.load("sdss_test_labels.npy")[1:2]
+test_images = np.load(DATA_DIR / "sdss_test_images.npy")[1:2]
+test_labels = np.load(DATA_DIR / "sdss_test_labels.npy")[1:2]
 
 x_g = test_images[:, 1:2, :, :] # g band
 x_g = renormalize(x_g, x_g_min, x_g_max)
