@@ -1,0 +1,8 @@
+layer,type,output_shape,params,trainable
+input_layer,InputLayer,"(None, 48, 48, 1)",0,True
+conv2d,Conv2D,"(None, 44, 44, 16)",416,True
+max_pooling2d,MaxPooling2D,"(None, 22, 22, 16)",0,True
+conv2d_1,Conv2D,"(None, 18, 18, 32)",12832,True
+max_pooling2d_1,MaxPooling2D,"(None, 9, 9, 32)",0,True
+flatten,Flatten,"(None, 2592)",0,True
+dense,Dense,"(None, 1)",2593,True

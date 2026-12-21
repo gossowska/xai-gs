@@ -5,11 +5,11 @@ import numpy as np
 import tensorflow as tf
 from tensorflow import keras
 
-from small_cnn_shared import (
+from model import make_model_5
+from preprocessing import (
     get_normalization_stats,
     load_g_band_images,
     load_labels,
-    make_model_5,
     save_normalization_stats,
 )
 

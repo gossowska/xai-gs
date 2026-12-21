@@ -5,8 +5,8 @@ import tensorflow as tf
 from tensorflow import keras
 
 from confusion_histograms import save_test_histograms
-from metrics import binary_balanced_accuracy_score, binary_f1_score, binary_precision_score, binary_recall_score, confusion_matrix_with_log, print_confusion_matrix, write_confusion_stats_csv
-from small_cnn_shared import (
+from metrics import binary_balanced_accuracy_score, binary_f1_score, binary_precision_score, binary_recall_score, confusion_matrix_with_log, print_confusion_matrix, write_confusion_stats_csv, write_model_summary_csv
+from preprocessing import (
     load_g_band_images,
     load_labels,
     load_normalization_stats,
@@ -33,6 +33,7 @@ LOGS_DIR = RUN_DIR / "logs"
 CONF_VERBOSE_PATH = LOGS_DIR / "conf_verbose"
 CONF_STATS_PATH = LOGS_DIR / "conf_stats.csv"
 ACC_STATS_PATH = LOGS_DIR / "acc_stats"
+SUMMARY_PATH = LOGS_DIR / "summary.csv"
 
 
 train_min, train_max = load_normalization_stats(STATS_PATH)
@@ -42,6 +43,8 @@ test_labels = load_labels(DATA_DIR / "sdss_test_labels.npy")
 test_dataset = tf.data.Dataset.from_tensor_slices((test_images, test_labels)).batch(32)
 
 model = keras.models.load_model(MODEL_PATH)
+model.summary()
+write_model_summary_csv(model, SUMMARY_PATH)
 loss, accuracy = model.evaluate(test_dataset)
 predictions = model.predict(test_images, verbose=0)
 y_true = test_labels.astype(int)

@@ -96,6 +96,35 @@ def write_confusion_stats_csv(y_true, y_pred, images, csv_path, labels=(0, 1)):
             writer.writerow([row_name, *stats[row_name]])
 
 
+def write_model_summary_csv(model, csv_path):
+    csv_path = Path(csv_path)
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["layer", "type", "output_shape", "params", "trainable"])
+        for layer in model.layers:
+            writer.writerow([
+                layer.name,
+                layer.__class__.__name__,
+                _layer_output_shape(layer),
+                layer.count_params(),
+                getattr(layer, "trainable", True),
+            ])
+
+
+def _layer_output_shape(layer):
+    shape = getattr(layer, "output_shape", None)
+    if shape is not None:
+        return str(shape)
+
+    output = getattr(layer, "output", None)
+    if output is not None and hasattr(output, "shape"):
+        return str(tuple(output.shape))
+
+    return ""
+
+
 def _conf_label(true_label, pred_label):
     if true_label == 1 and pred_label == 1:
         return "tp"
