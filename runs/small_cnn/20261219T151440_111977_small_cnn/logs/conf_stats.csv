@@ -1,5 +1,5 @@
 statistic,tp,fp,fn,tn
-average mean,24.4964,24.9193,24.89253,24.978193
-average standard deviation,0.62804425,0.2731411,0.10656578,0.115870446
-average min,19.537802,22.465584,23.575596,24.126171
-average max,24.940546,25.214031,25.138756,25.23134
+average mean,24.50,24.92,24.89,24.98
+average standard deviation,0.63,0.27,0.11,0.12
+average min,19.54,22.47,23.58,24.13
+average max,24.94,25.21,25.14,25.23

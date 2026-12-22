@@ -93,7 +93,7 @@ def write_confusion_stats_csv(y_true, y_pred, images, csv_path, labels=(0, 1)):
         writer = csv.writer(f)
         writer.writerow(["statistic", *class_names])
         for row_name in ("average mean", "average standard deviation", "average min", "average max"):
-            writer.writerow([row_name, *stats[row_name]])
+            writer.writerow([row_name, *(_format_2(value) for value in stats[row_name])])
 
 
 def write_model_summary_csv(model, csv_path):
@@ -123,6 +123,12 @@ def _layer_output_shape(layer):
         return str(tuple(output.shape))
 
     return ""
+
+
+def _format_2(value):
+    if np.isnan(value):
+        return ""
+    return f"{value:.2f}"
 
 
 def _conf_label(true_label, pred_label):

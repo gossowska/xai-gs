@@ -1,7 +1,7 @@
 metric,value
-loss,0.35252153873443604
-accuracy,0.8500000238418579
-balanced_accuracy,0.8333333333333334
-precision,0.6666666666666666
-recall,0.8
-f1,0.7272727272727273
+loss,0.35
+accuracy,0.85
+balanced_accuracy,0.83
+precision,0.67
+recall,0.80
+f1,0.73

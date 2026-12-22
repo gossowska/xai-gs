@@ -1,0 +1,7 @@
+metric,value
+loss,0.41
+accuracy,0.83
+balanced_accuracy,0.83
+precision,0.84
+recall,0.82
+f1,0.83

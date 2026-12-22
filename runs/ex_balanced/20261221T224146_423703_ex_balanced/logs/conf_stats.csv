@@ -1,0 +1,5 @@
+statistic,tp,fp,fn,tn
+average mean,24.72,24.79,24.60,24.90
+average standard deviation,0.35,0.26,0.12,0.15
+average min,21.03,22.76,23.39,23.82
+average max,25.02,25.10,24.84,25.19
